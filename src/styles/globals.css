@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600;700&family=Anton&family=Bebas+Neue&family=Oswald:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties (Design Tokens) ─────────────────────────────── */
+:root {
+  --color-bg-base:     #0d0f14;
+  --color-bg-surface:  #161b22;
+  --color-bg-elevated: #1c2128;
+  --color-bg-overlay:  #21262d;
+
+  --color-border:      #21262d;
+  --color-border-strong: #30363d;
+
+  --color-accent:      #f0a500;
+  --color-accent-hover:#f5b830;
+  --color-accent-muted:#f0a50020;
+  --color-accent-dim:  #a06b00;
+
+  --color-text-primary:   #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-muted:     #6e7681;
+
+  --color-success: #3fb950;
+  --color-warning: #d29922;
+  --color-error:   #f85149;
+  --color-info:    #58a6ff;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', Consolas, monospace;
+
+  --radius-sm: 3px;
+  --radius:    5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-elevated: 0 4px 20px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 20px rgba(240,165,0,0.12);
+
+  --transition-fast: 100ms ease;
+  --transition-base: 150ms ease;
+  --transition-slow: 250ms ease;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Scrollbar Styling ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─── Selection ─────────────────────────────────────────────────────────── */
+::selection { background: var(--color-accent-muted); color: var(--color-accent); }
+
+/* ─── Focus Ring ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Utility Classes ───────────────────────────────────────────────────── */
+.surface {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+}
+
+.elevated {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ─── Animation Utilities ───────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-elevated) 25%, var(--color-bg-overlay) 50%, var(--color-bg-elevated) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Label Preview Container ───────────────────────────────────────────── */
+.label-preview-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.label-preview-wrapper:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+.label-preview-wrapper.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent), var(--shadow-glow);
+}
+
+/* ─── Status Badges ─────────────────────────────────────────────────────── */
+.badge-pending  { background: #21262d; color: #8b949e; }
+.badge-generating { background: #1f3a5f; color: #58a6ff; }
+.badge-done     { background: #1a3a28; color: #3fb950; }
+.badge-error    { background: #3d1f1f; color: #f85149; }
+
+/* ─── Print Styles ──────────────────────────────────────────────────────── */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+}
